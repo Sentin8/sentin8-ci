@@ -712,5 +712,47 @@
     "org": "Trade8-dev",
     "name": "trade8-site",
     "class": "site"
+  },
+  {
+    "path": "wallet8",
+    "org": "Wallet8-dev",
+    "name": "wallet8",
+    "class": "docs"
+  },
+  {
+    "path": "wallet8/wallet8-e2e",
+    "org": "Wallet8-dev",
+    "name": "wallet8-e2e",
+    "class": "e2e"
+  },
+  {
+    "path": "wallet8/wallet8-flutter",
+    "org": "Wallet8-dev",
+    "name": "wallet8-flutter",
+    "class": "flutter"
+  },
+  {
+    "path": "wallet8/wallet8-holder",
+    "org": "Wallet8-dev",
+    "name": "wallet8-holder",
+    "class": "rust"
+  },
+  {
+    "path": "wallet8/wallet8-sdk",
+    "org": "Wallet8-dev",
+    "name": "wallet8-sdk",
+    "class": "rust"
+  },
+  {
+    "path": "wallet8/wallet8-site",
+    "org": "Wallet8-dev",
+    "name": "wallet8-site",
+    "class": "site"
+  },
+  {
+    "path": "wallet8/wallet8-wallet",
+    "org": "Wallet8-dev",
+    "name": "wallet8-wallet",
+    "class": "flutter"
   }
 ]
