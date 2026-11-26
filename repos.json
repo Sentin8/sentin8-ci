@@ -168,6 +168,12 @@
     "class": "rust"
   },
   {
+    "path": "email8/email8-e2e",
+    "org": "Email8-dev",
+    "name": "email8-e2e",
+    "class": "e2e"
+  },
+  {
     "path": "email8/email8-gate",
     "org": "Email8-dev",
     "name": "email8-gate",
@@ -718,12 +724,6 @@
     "org": "Trade8-dev",
     "name": "trade8-site",
     "class": "site"
-  },
-  {
-    "path": "wallet8",
-    "org": "Wallet8-dev",
-    "name": "wallet8",
-    "class": "docs"
   },
   {
     "path": "wallet8/wallet8-e2e",
