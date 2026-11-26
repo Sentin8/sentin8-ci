@@ -600,6 +600,12 @@
     "class": "rust"
   },
   {
+    "path": "sentin8/sentin8-push",
+    "org": "Sentin8",
+    "name": "sentin8-push",
+    "class": "rust"
+  },
+  {
     "path": "sentin8/sentin8-sdk",
     "org": "Sentin8",
     "name": "sentin8-sdk",
