@@ -26,7 +26,7 @@ repository, connected by git-tag pinned Cargo dependencies. Without a
 central CI authority, every repo would need a hand-maintained copy of the
 same pipeline - 98 drifting copies. Reusable workflows from a **public**
 repo are callable from any org, which makes this repo the one place where
-the pipeline for every class (Rust service, Flutter app, Playwright e2e,
+the pipeline for every class (platform service, Flutter app, Playwright e2e,
 docs group) is defined, and the one tag (`ci-v2`) every repo pins.
 
 ## 3. Architecture & High-Level Design
