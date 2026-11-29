@@ -109,7 +109,7 @@ jobs:
           fi
 
       - name: build web (blocking - --no-tree-shake-icons is required by
-          the RFW renderer's dynamic IconData hex code points)
+          the SDUI renderer's dynamic IconData hex code points)
         if: ${{ inputs.build-web }}
         run: flutter build web --no-tree-shake-icons
 
