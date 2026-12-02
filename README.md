@@ -5,7 +5,6 @@
 
 # README: Sentin8:CI - Tree-Wide Continuous Integration
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://sentin8.dev/docs/services/ci)
 [![Website](https://img.shields.io/badge/website-sentin8.dev-1a73e8.svg)](https://sentin8.dev)
 
@@ -85,7 +84,7 @@ no-ops and the manual cascade keeps working.
   pipelines, each `on: workflow_call`, actions pinned to commit SHAs,
   `permissions: contents: read`, runners pinned to `ubuntu-24.04`.
 * **`scripts/sync-ci.py`** - the generator: classifies every repo by
-  markers (Rust / Flutter / e2e / docs), parses all `Cargo.toml` git-tag
+  markers (service / app / e2e / docs), parses all `Cargo.toml` git-tag
   pins to derive the SDK set + tag prefixes + consumer graph, writes
   each repo's callers (`ci.yml`, `release.yml`, `sdk-bump.yml`),
   `rust-toolchain.toml`, `dependabot.yml`, and regenerates this repo's
