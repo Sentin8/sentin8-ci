@@ -58,7 +58,7 @@ DAG_PLATFORM = [
     "sentin8/sentin8-secrets", "sentin8/sentin8-stat", "sentin8/sentin8-func",
     "sentin8/sentin8-cron", "sentin8/sentin8-flow",
     "sentin8/sentin8-post", "sentin8/sentin8-app", "sentin8/sentin8-bff",
-    "sentin8/sentin8-ai",
+    "sentin8/sentin8-ai", "sentin8/sentin8-infer",
     "sentin8/sentin8-bus",
     "sentin8/sentin8-cli", "sentin8/sentin8-captain",
     "sentin8/sentin8-acme", "sentin8/sentin8-auth",

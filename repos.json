@@ -588,6 +588,12 @@
     "class": "rust"
   },
   {
+    "path": "sentin8/sentin8-infer",
+    "org": "Sentin8",
+    "name": "sentin8-infer",
+    "class": "rust"
+  },
+  {
     "path": "sentin8/sentin8-packaging",
     "org": "Sentin8",
     "name": "sentin8-packaging",
