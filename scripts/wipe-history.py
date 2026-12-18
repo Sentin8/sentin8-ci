@@ -68,7 +68,22 @@ DAG_PLATFORM = [
     "sentin8/sentin8",
 ]
 
-VERTICALS = ["bank8", "hotel8", "trade8", "bill8", "email8", "exchange8"]
+def vertical_groups(tree: Path) -> list[str]:
+    """The domain-unit group folders discovered in the tree, sorted.
+
+    Never a hardcoded list: the platform group carries no vertical names, so
+    the groups are the top-level directories that hold at least one repo of
+    their own (a group root with a child repo). `sentin8` (the platform
+    group) and the aggregation root are excluded.
+    """
+    groups: list[str] = []
+    for entry in sorted(tree.iterdir()):
+        if not entry.is_dir() or entry.name == "sentin8" or entry.name.startswith("."):
+            continue
+        if any(child.is_dir() and (child / ".git").exists()
+               for child in entry.iterdir()):
+            groups.append(entry.name)
+    return groups
 
 PIN_RE = re.compile(
     r'git = "https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^"]+?)(?:\.git)?", '
@@ -157,8 +172,8 @@ def dag_order(repos: list[Repo], tree: Path) -> list[Repo]:
     """Wipe order: pinned SDK repos before their consumers.
 
     Fixed known order first (platform plane, HIST §2), then each
-    vertical group (SDK repo before its services), then everything
-    remaining (group folders, root, health8).
+    vertical group discovered in the tree (SDK repo before its services),
+    then everything remaining (group folders, root, docs-only units).
     """
     by_rel = {str(r.path.relative_to(tree)): r for r in repos}
     order: list[Repo] = []
@@ -170,13 +185,13 @@ def dag_order(repos: list[Repo], tree: Path) -> list[Repo]:
 
     for rel in DAG_PLATFORM:
         take(rel)
-    for v in VERTICALS:
+    for v in vertical_groups(tree):
         take(f"{v}/{v}-sdk")
         for rel in sorted(list(by_rel)):
             if rel.startswith(f"{v}/"):
                 take(rel)
-    # Cross-pinned stragglers + everything else (root '.', groups, health8).
-    take("health8")
+    # Cross-pinned stragglers + everything else (root '.', groups, docs-only
+    # units with no child repo).
     for rel in ["."]:
         take(rel)
     order.extend(by_rel.values())
