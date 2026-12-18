@@ -76,6 +76,26 @@ jobs:
           PY
           rm .tmp-repos.json
 
+      # ── 1b. Derive the domain-unit groups from the tree ─────────────
+      # The platform group carries no vertical names: the groups are the
+      # top-level directories that hold at least one repo of their own,
+      # discovered here and exported so no later step names a product.
+      - name: Derive the tree's domain-unit groups
+        run: |
+          set -euo pipefail
+          groups=""
+          for d in */; do
+            d="${d%/}"
+            case "$d" in sentin8|.*|node_modules) continue ;; esac
+            # A group holds child repos of its own; a plain source folder
+            # does not.
+            if compgen -G "$d/*/.git" >/dev/null; then
+              groups="$groups $d"
+            fi
+          done
+          echo "SENTIN8_VERTICAL_GROUPS=${groups# }" >> "$GITHUB_ENV"
+          echo "domain-unit groups:${groups:- (none)}"
+
       # ── 2. Rust toolchain once for the whole tree ────────────────────
       - name: Rust toolchain (rust-toolchain.toml per repo governs)
         uses: actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f # v2.0.0
@@ -96,7 +116,7 @@ jobs:
           for s in auth acme proxy bus db storage post stat secrets func cron flow ai sys app bff web; do
             dag_order="$dag_order sentin8/sentin8-$s"
           done
-          for v in bank8 hotel8 trade8 bill8 email8 exchange8; do
+          for v in $SENTIN8_VERTICAL_GROUPS; do
             [ -d "$v" ] || continue
             dag_order="$dag_order $v/$v-sdk"
             for d in "$v"/*/; do
@@ -168,7 +188,7 @@ jobs:
           SENTIN8_AUTH_UI_DIR=$ROOT/sentin8/sentin8-auth-ui/build/web
           SENTIN8_ACME_DATA_DIR=$ROOT/.run/acme
           SENTIN8_CAPTAIN_CATALOG_PATHS=""
-          for v in bank8 hotel8 trade8 bill8 email8 exchange8; do
+          for v in $SENTIN8_VERTICAL_GROUPS; do
             [ -f "$v/catalog.json" ] && SENTIN8_CAPTAIN_CATALOG_PATHS="$SENTIN8_CAPTAIN_CATALOG_PATHS$ROOT/$v/catalog.json,"
           done
           export SENTIN8_CAPTAIN_CATALOG_PATHS="${SENTIN8_CAPTAIN_CATALOG_PATHS%,}"
@@ -208,7 +228,7 @@ jobs:
           # vertical init/enroll take REPO DIRECTORIES (each child
           # self-describes via service-registration.json - composable
           # registration, RS §6), never group names.
-          for v in bank8 hotel8 trade8 bill8 email8 exchange8; do
+          for v in $SENTIN8_VERTICAL_GROUPS; do
             dirs=""
             for d in ../../"$v"/*/; do
               [ -f "$d/service-registration.json" ] && dirs="$dirs $d"
@@ -240,7 +260,7 @@ jobs:
           for d in sentin8/sentin8-*/; do
             [ -d "$d/target/release" ] && prefix="$prefix$PWD/$d/target/release:"
           done
-          for v in bank8 hotel8 trade8 bill8 email8 exchange8; do
+          for v in $SENTIN8_VERTICAL_GROUPS; do
             [ -d "$v" ] || continue
             for d in "$v"/*/; do
               [ -d "$d/target/release" ] && prefix="$prefix$PWD/$d/target/release:"
@@ -285,17 +305,19 @@ jobs:
           PLAYWRIGHT_HEADLESS=true \
           npx playwright test tests/ui/ --max-failures=1
 
-      - name: Run bank8-e2e suite
-        if: hashFiles('bank8/bank8-e2e/package-lock.json') != ''
+      - name: Run every domain unit's e2e suite
         run: |
           set -euo pipefail
           set -a; . ./.env; set +a
-          cd bank8/bank8-e2e
-          npm ci
-          npx playwright install --with-deps chromium
-          SENTIN8_REPO_ROOT="$GITHUB_WORKSPACE" \
-          PLAYWRIGHT_HEADLESS=true \
-          npm test
+          for v in $SENTIN8_VERTICAL_GROUPS; do
+            suite="$v/$v-e2e"
+            [ -f "$suite/package-lock.json" ] || continue
+            echo "=== e2e $suite ==="
+            ( cd "$suite" && npm ci \
+              && npx playwright install --with-deps chromium \
+              && SENTIN8_REPO_ROOT="$GITHUB_WORKSPACE" \
+                 PLAYWRIGHT_HEADLESS=true npm test )
+          done
 
       # ── 10. Pin-freshness audit (advisory) ───────────────────────────
       - name: Pin-freshness audit (advisory)
@@ -349,8 +371,8 @@ jobs:
           name: e2e-reports
           path: |
             sentin8/sentin8-e2e/playwright-report
-            bank8/bank8-e2e/playwright-report
             sentin8/sentin8-e2e/test-results
-            bank8/bank8-e2e/test-results
+            */[!.]*-e2e/playwright-report
+            */[!.]*-e2e/test-results
           retention-days: 30
           if-no-files-found: ignore
