@@ -5,7 +5,7 @@
 
 # e2e-repo.yml - reusable e2e-repository lane (CICD design §2.1).
 #
-# Called by the Playwright repos (sentin8-e2e, bank8-e2e). The SUITES
+# Called by the Playwright repos (sentin8-e2e, example-e2e). The SUITES
 # need the live fleet (PostgreSQL + Valkey + captain + ~20 services) and
 # run ONLY in the aggregation nightly (design §2.3) - this lane keeps the
 # repos themselves honest: dependency install + browser fetch + TS

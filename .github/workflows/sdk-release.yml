@@ -6,7 +6,7 @@
 # sdk-release.yml - SDK tag-push release lane (CICD design §2.2).
 #
 # Called by every SDK-repo caller (`release.yml`) on its tag prefix
-# (sdk-v*, cron-sdk-v*, bank8-v*, …). Builds the tagged commit, then -
+# (sdk-v*, cron-sdk-v*, example-v*, …). Builds the tagged commit, then -
 # only when the cascade GitHub App secrets are present - fans out a
 # repository_dispatch to every consumer repo named in consumers.json.
 # Without the App secrets the dispatch step is a documented no-op: the

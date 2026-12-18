@@ -168,7 +168,7 @@ flowchart TD
     J -- timeout --> X[fail + upload reports]
     J -- healthy --> K[sentin8-e2e test:cli]
     K --> L[sentin8-e2e test:ui]
-    L --> M[bank8-e2e full suite]
+    L --> M[example-e2e full suite]
     M --> N[pin-freshness audit advisory]
     N --> O[stop fleet + infra-down - always]
     O --> P[upload reports if not cancelled]
@@ -188,7 +188,7 @@ erDiagram
     REPOS_JSON ||--o{ REPO_ENTRY : contains
     CONSUMERS_JSON ||--o{ CONSUMER_LIST : contains
     REPO_ENTRY {
-        string path "tree-relative, e.g. bank8/bank8-ledger"
+        string path "tree-relative, e.g. example/example-ledger"
         string org "GitHub org login"
         string name "repo name"
         string class "rust|flutter|e2e|docs"

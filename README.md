@@ -142,5 +142,5 @@ no-ops and the manual cascade keeps working.
 * Nightly tuning against a real runner (DNS quirks, fleet memory on
   16 GB, bootstrap timing) is expected - budget an iteration pass.
 * ARM64 matrix leg (`ubuntu-24.04-arm`) once x86 nightly is green.
-* Health8 repos appear as they are created - the sync script picks
+* Example repos appear as they are created - the sync script picks
   them up automatically.

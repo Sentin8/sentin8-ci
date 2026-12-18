@@ -47,7 +47,7 @@ jobs:
           with open('.tmp-repos.json') as f:
               repos = json.load(f)
           for r in repos:
-              dest = r['path']            # exact tree layout, e.g. bank8/bank8-ledger
+              dest = r['path']            # exact tree layout, e.g. group/group-service
               url = f"https://github.com/{r['org']}/{r['name']}.git"
               os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
               if os.path.exists(dest):

@@ -5,7 +5,7 @@
 
 # docs-group.yml - reusable group-repo lane (CICD design §2.1).
 #
-# Called by the 8 group repos (sentin8/, bank8/, …) and the aggregation
+# Called by the 8 group repos (sentin8/, example/, …) and the aggregation
 # root. Their child repositories are gitignored (independent repos on
 # disk), so group CI cannot build children - this lane validates the
 # group-owned artifacts: catalog composition (JSON), Makefile syntax,
