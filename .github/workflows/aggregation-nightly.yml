@@ -180,13 +180,14 @@ jobs:
           SENTIN8_BFF_ENCRYPTION_KEY=$(gen)
           SENTIN8_AUTH_MASTER_KEY=$(gen)
           SENTIN8_SECRETS_MASTER_KEY=$(gen)
-          SENTIN8_RUN_DIR=$ROOT/.run
-          SENTIN8_LOG_DIR=$ROOT/.run/logs
-          SENTIN8_SECRETS_DIR=$ROOT/.run/secrets
-          SENTIN8_M2M_CREDENTIALS_DIR=$ROOT/.run/secrets/m2m-credentials
-          SENTIN8_STORAGE_LOCAL_ROOT=$ROOT/.run/storage
+          SENTIN8_STATE_DIR=$HOME/.sentin8
+          SENTIN8_RUN_DIR=$XDG_RUNTIME_DIR/sentin8
+          SENTIN8_LOG_DIR=$ROOT/logs
+          SENTIN8_SECRETS_DIR=$HOME/.sentin8/secrets
+          SENTIN8_M2M_CREDENTIALS_DIR=$HOME/.sentin8/secrets/m2m-credentials
+          SENTIN8_STORAGE_LOCAL_ROOT=$HOME/.sentin8/storage
           SENTIN8_AUTH_UI_DIR=$ROOT/sentin8/sentin8-auth-ui/build/web
-          SENTIN8_ACME_DATA_DIR=$ROOT/.run/acme
+          SENTIN8_ACME_DATA_DIR=$HOME/.sentin8/acme
           SENTIN8_CAPTAIN_CATALOG_PATHS=""
           for v in $SENTIN8_VERTICAL_GROUPS; do
             [ -f "$v/catalog.json" ] && SENTIN8_CAPTAIN_CATALOG_PATHS="$SENTIN8_CAPTAIN_CATALOG_PATHS$ROOT/$v/catalog.json,"
