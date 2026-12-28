@@ -94,7 +94,7 @@ for p in targets():
         tests = (rt.stdout.strip() or '?')[:40]
     subprocess.run(['git', '-C', str(p), 'add', '-A'])
     subprocess.run(['git', '-C', str(p), 'commit', '-q', '-m',
-                    'fix: registration.rs carries no openapi reference in test harnesses (REL-1 release lane)'],
+                    'fix: registration.rs carries no openapi reference in test harnesses (release lane)'],
                    capture_output=True)
     push = subprocess.run(['git', '-C', str(p), 'push', 'origin', 'HEAD:main'],
                           capture_output=True, text=True)

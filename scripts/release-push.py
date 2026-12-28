@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
 # SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
 # SPDX-License-Identifier: Apache-2.0
-"""release-push.py - push the v1.0.0 release commits in DAG order (REL-1).
+"""release-push.py - push the v1.0.0 release commits in DAG order.
 
 Derives the dependency direction from each repo's Cargo.toml git-tag
 pins: a repo that PINS another repo depends on it, so it must be pushed

@@ -96,6 +96,14 @@ jobs:
           echo "SENTIN8_VERTICAL_GROUPS=${groups# }" >> "$GITHUB_ENV"
           echo "domain-unit groups:${groups:- (none)}"
 
+      # ── 1c. Governance drift guard (Reference Rule) ───────────────────
+      # Backlog story IDs never leak into code comments, docs prose or
+      # generated API dumps: comments reference DESIGN.md, not tickets
+      # (documents.md Step 3). Run the aggregation root's own guard over
+      # the checked-out tree.
+      - name: Story-ID drift guard (scripts/check-story-ids.sh)
+        run: bash scripts/check-story-ids.sh
+
       # ── 2. Rust toolchain once for the whole tree ────────────────────
       - name: Rust toolchain (rust-toolchain.toml per repo governs)
         uses: actions-rust-lang/setup-rust-toolchain@ecabd13d1c56bd1345c230e542e9144811ad706f # v2.0.0

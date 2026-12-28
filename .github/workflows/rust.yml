@@ -48,11 +48,11 @@ jobs:
           cache: true
           cache-key: ${{ inputs.cache-key }}
 
-      - name: fmt (blocking - the CICD-5 fmt sweep landed 2026-10-14;
+      - name: fmt (blocking - the fmt sweep landed 2026-10-14;
           all 68 Rust repos format-clean)
         run: cargo fmt --all -- --check
 
-      - name: clippy (advisory - CICD-5 flips to blocking)
+      - name: clippy (advisory - flips to blocking)
         continue-on-error: true
         run: cargo clippy --workspace --all-targets -- -D warnings
 

@@ -40,6 +40,6 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: TypeScript typecheck (advisory - CICD-5 flips to blocking)
+      - name: TypeScript typecheck (advisory - flips to blocking)
         continue-on-error: true
         run: npx tsc --noEmit

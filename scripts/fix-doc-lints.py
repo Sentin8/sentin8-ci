@@ -6,7 +6,7 @@
 """fix-doc-lints.py — bulk-fix clippy's doc-comment lint family.
 
 Parses `cargo clippy --message-format=json` for the three mechanical
-doc lints (CICD-5 lint-debt sweep):
+doc lints (lint-debt sweep):
 
   - clippy::doc_lazy_continuation   (indent continuation under the item)
   - clippy::doc_markdown            (wrap identifiers in backticks — NOT

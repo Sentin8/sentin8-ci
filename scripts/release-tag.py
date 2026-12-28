@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
 # SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
 # SPDX-License-Identifier: Apache-2.0
-"""release-tag.py - cut release tags and drive the pin-bump cascade (REL-1).
+"""release-tag.py - cut release tags and drive the pin-bump cascade.
 
 Two phases:
 
@@ -153,7 +153,7 @@ def do_cascade(tree: Path, sdk_name: str, tag: str, tag_consumers: bool) -> int:
             continue
         git("add", "-A", cwd=repo)
         git("commit", "-m",
-            f"chore: bump {slug} to {tag} (REL-1 cascade)\n\n"
+            f"chore: bump {slug} to {tag} (cascade)\n\n"
             f"pins rewritten: {', '.join(changed)}", cwd=repo)
         git("push", "origin", "HEAD:main", cwd=repo)
         n += 1

@@ -12,7 +12,7 @@ The release lanes build `cargo build --locked` (rust) and `npm ci`
 
 This script refreshes each affected lock (cargo metadata for Rust,
 surgical version-field patch for npm) and commits the refresh as a
-second REL-1 commit per repo. Run AFTER release-bump.py + push.
+second commit per repo. Run AFTER release-bump.py + push.
 """
 
 from __future__ import annotations
@@ -118,7 +118,7 @@ def main() -> int:
             continue
         git("add", "-A", cwd=repo)
         git("commit", "-m",
-            f"chore(release): v{TARGET} lock refresh (REL-1 - CICD design section 2.6)\n\n"
+            f"chore(release): v{TARGET} lock refresh (CICD design section 2.6)\n\n"
             f"lockfiles re-resolved for the manifest bump: {', '.join(changed)}",
             cwd=repo)
         git("push", "origin", "HEAD:main", cwd=repo)

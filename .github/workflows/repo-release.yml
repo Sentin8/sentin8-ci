@@ -101,7 +101,7 @@ jobs:
         if: ${{ inputs.repo-class == 'flutter' }}
         run: |
           flutter pub get
-          # analyze + format: advisory (info-debt exists; CICD-5 flips to
+          # analyze + format: advisory (info-debt exists; flips to
           # blocking) - mirrored from flutter-app.yml's standing policy.
           flutter analyze || echo 'analyze issues (advisory) - logged, not fatal'
           dart format --output=none --set-exit-if-changed . \
@@ -134,7 +134,7 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium 2>/dev/null || true
-          # typecheck advisory (CICD-5 flips to blocking; mirrors
+          # typecheck advisory (flips to blocking; mirrors
           # e2e-repo.yml). The test SUITE needs a live fleet - it is the
           # aggregation nightly's concern, never a release gate.
           npx tsc --noEmit \

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
 # SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
 # SPDX-License-Identifier: Apache-2.0
-"""release-bump.py - the 1.0.0 wave (REL-1, CICD design §2.6).
+"""release-bump.py - the 1.0.0 wave (CICD design §2.6).
 
 Run from the aggregation tree root. For every repo in the ci
 classification (plus vertical VERSION files and the tree-root design
@@ -21,7 +21,7 @@ docs), move the version carriers to the target version and commit:
 - Test literals: known hardcoded "0.1.0" version fields in tests
   (captain's live/integration fixtures) -> 1.0.0.
 
-Per-repo commit: `chore(release): v1.0.0 (REL-1)` with the changed
+Per-repo commit: `chore(release): v1.0.0` with the changed
 files. --push performs `git push origin main` per non-skipped repo.
 Never touches existing git tags (forward-only - CICD §2.6 ring
 discipline). Never touches third-party manifests (node_modules,
@@ -233,7 +233,7 @@ def main() -> int:
             continue
         git("add", "-A", cwd=repo)
         git("commit", "-m",
-            f"chore(release): v{TARGET} (REL-1 - CICD design section 2.6)\n\nversion carriers to {TARGET}: {names}",
+            f"chore(release): v{TARGET} (CICD design section 2.6)\n\nversion carriers to {TARGET}: {names}",
             cwd=repo)
         print(f"[commit] {repo.relative_to(tree)} ({cls}): {names}")
         if args.push:

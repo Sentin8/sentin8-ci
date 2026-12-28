@@ -90,7 +90,7 @@ for p in SERVICE_DIRS:
         tests = f'tests-FAIL {rt.stderr.strip()[:80]}'
     subprocess.run(['git', '-C', str(p), 'add', '-A'])
     c = subprocess.run(['git', '-C', str(p), 'commit', '-q', '-m',
-                        'fix: registration.rs carries no openapi reference in test harnesses (REL-1 release lane)', ],
+                        'fix: registration.rs carries no openapi reference in test harnesses (release lane)', ],
                        capture_output=True, text=True)
     push = subprocess.run(['git', '-C', str(p), 'push', 'origin', 'HEAD:main'],
                           capture_output=True, text=True)

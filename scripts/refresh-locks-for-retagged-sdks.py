@@ -53,7 +53,7 @@ for g in sorted(tree.rglob('.git')):
         if '1 file changed' in d or d:
             subprocess.run(['git', '-C', str(repo), 'add', 'Cargo.lock'])
             c = subprocess.run(['git', '-C', str(repo), 'commit', '-q', '-m',
-                                'chore: re-resolve re-pointed 1.0.0 tags in the lockfile (REL-1)\n\n'
+                                'chore: re-resolve re-pointed 1.0.0 tags in the lockfile\n\n'
                                 'the release tags were re-pointed after the cascade; cargo lock\n'
                                 'entries kept the pre-re-tag revisions (the moved-tag footgun)\n'
                                 'and resolved TWO crate generations (dual-version E0308 class).\n'
