@@ -594,6 +594,12 @@
     "class": "rust"
   },
   {
+    "path": "sentin8/sentin8-keys",
+    "org": "Sentin8",
+    "name": "sentin8-keys",
+    "class": "rust"
+  },
+  {
     "path": "sentin8/sentin8-packaging",
     "org": "Sentin8",
     "name": "sentin8-packaging",
