@@ -288,11 +288,10 @@ jobs:
   ci:
     uses: {CI_REPO}/.github/workflows/e2e-repo.yml@{CI_REF}
 """,        "site": f"""name: ci
-# Site lane caller (Sentin8/sentin8-ci site.yml @ci-v1).
-# Push to main: harvest + build + deploy to GitHub Pages. The weekly
-# schedule refreshes harvested sibling-repo docs; workflow_dispatch
-# allows a manual rebuild (e.g. after a cancelled deploy or a sibling
-# doc fix that should go live before the next cron tick).
+# Site publish lane caller (Sentin8/sentin8-ci site.yml).
+# Push to main: harvest + build + deploy to GitHub Pages. A pull request
+# builds without deploying. The weekly schedule refreshes harvested
+# sibling-repo docs; workflow_dispatch allows a manual rebuild.
 
 on:
   push:
@@ -452,6 +451,21 @@ def write(path: Path, content: str, dry: bool, check: bool) -> bool:
     return True
 
 
+def remove(path: Path, dry: bool, check: bool) -> bool:
+    """Delete a stale generated file. Returns True when it existed."""
+    if not path.is_file():
+        return False
+    if check:
+        print(f"DRIFT: {path}")
+        return True
+    if dry:
+        print(f"would remove: {path}")
+        return True
+    path.unlink()
+    print(f"removed: {path}")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true")
@@ -491,11 +505,16 @@ def main() -> int:
         if r.cls == "rust" and r.sdk_tag_prefix:
             drift |= write(wf / "release.yml", caller_release(r),
                            args.dry_run, args.check)
-        elif r.cls in ("rust", "flutter", "e2e", "site"):
+        elif r.cls in ("rust", "flutter", "e2e"):
             # Non-SDK repos release on plain `v*` through the class-
-            # aware repo-release lane (docs repos carry no artifact).
+            # aware repo-release lane (sites and docs repos carry no
+            # artifact: a website publishes on push, not on a tag).
             drift |= write(wf / "release.yml", caller_repo_release(r),
                            args.dry_run, args.check)
+        elif r.cls == "site":
+            # A site repo carries only its ci.yml publish lane; a stale
+            # release.yml is drift and is removed.
+            drift |= remove(wf / "release.yml", args.dry_run, args.check)
         if r.cls == "rust" and r.pins:
             drift |= write(wf / "sdk-bump.yml", caller_sdk_bump(),
                            args.dry_run, args.check)

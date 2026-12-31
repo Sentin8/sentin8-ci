@@ -143,14 +143,16 @@ Called by every non-SDK repo's generated `release.yml` caller on a
 `v*` tag push. One job: checkout the tagged commit, run the repo
 class's standard gates (rust: build+test locked; flutter: pub
 get/analyze/format/test/web-build with the `sentin8-flutter` path dep
-re-cloned; e2e: npm ci + typecheck + test; site: npm install +
-harvest/build), then `gh release create <tag> --verify-tag
---generate-notes` (single-repo `contents: write`, `continue-on-error`,
-idempotent on an existing Release). The tag itself is the source of
-truth - the Release is the presentation layer. sdk-* prefixed repos
-never call this lane: their `{prefix}-v*` tags route through
-`sdk-release.yml` (§2.2), which now also creates its own GitHub
-Release after the locked build+test.
+re-cloned; e2e: npm ci + typecheck + test), then
+`gh release create <tag> --verify-tag --generate-notes` (single-repo
+`contents: write`, `continue-on-error`, idempotent on an existing
+Release). The tag itself is the source of truth - the Release is the
+presentation layer. sdk-* prefixed repos never call this lane: their
+`{prefix}-v*` tags route through `sdk-release.yml` (§2.2), which now
+also creates its own GitHub Release after the locked build+test. Site
+repos carry no release lane at all: a public website has no versioned
+artifact, its `ci.yml` publish lane (`site.yml`, §2.1) deploys on every
+push to `main`.
 
 ### 2.3 Aggregation nightly (`aggregation-nightly.yml`)
 
@@ -179,7 +181,9 @@ flowchart TD
 Classifies by markers, parses pins, writes files. Its own failure mode
 is safety: `--check` prints drift and exits 1 without writing;
 non-git directories are never touched; a repo without an origin remote
-is skipped entirely (not guessed).
+is skipped entirely (not guessed). A repo classified as `site` receives
+only its `ci.yml` publish caller; a stale `release.yml` is removed
+(a public website has no versioned artifact).
 
 ## 3. Data Model
 
@@ -212,6 +216,7 @@ Generated per repo (not stored here): `.github/workflows/ci.yml`,
 | `rust.yml` | `cache-key` (opt) | - | blocking build+test; advisory fmt/clippy |
 | `flutter-app.yml` | `flutter-version` (3.47.2), `sentin8-flutter-path` (opt), `build-web` | - | blocking analyze/test/build |
 | `e2e-repo.yml` | - | - | npm ci + browsers; advisory tsc |
+| `site.yml` | `site-dir` (opt, default `.`), `deploy` (bool) | - | npm ci + harvest + build; upload Pages artifact; deploy job on `deploy` |
 | `docs-group.yml` | `has-compose` | - | JSON + Makefile + compose checks |
 | `sdk-release.yml` | `sdk-name` (req) | `SENTIN8_CI_APP_ID`, `SENTIN8_CI_APP_PRIVATE_KEY` | gated fan-out |
 | `sdk-bump.yml` | - | same App secrets | rewrites pins; opens PR |

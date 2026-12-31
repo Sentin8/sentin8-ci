@@ -60,6 +60,12 @@
 * **Group/docs repos**: the group's catalog and registry files must
   be valid JSON; the Makefile must parse; the platform compose file
   must be valid.
+* **Public websites** (site repos): a push to `main` harvests the
+  unit repositories' docs, builds the static site, and publishes it
+  to GitHub Pages; a pull request builds without publishing, a weekly
+  schedule re-harvests doc changes without a site commit, and a manual
+  dispatch rebuilds on demand. A website carries no release lane - the
+  publish lane is the delivery path.
 
 ### 3.2 Release cascade
 
